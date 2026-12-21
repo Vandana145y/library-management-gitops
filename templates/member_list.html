@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Members</title>
+</head>
+<body>
+
+<h1>Library Members</h1>
+
+<form method="GET">
+    <input type="text" name="search"
+           placeholder="Search username..."
+           value="{{ search }}">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Registered Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for member in members %}
+    <tr>
+        <td>{{ member.id }}</td>
+        <td>{{ member.username }}</td>
+        <td>{{ member.email }}</td>
+        <td>{{ member.registered_date }}</td>
+        <td>
+            <a href="{% url 'member_detail' member.id %}">
+                View Details
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No members found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

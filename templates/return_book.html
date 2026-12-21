@@ -1,0 +1,28 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Return Book</title>
+</head>
+<body>
+
+    <h1>Return Book</h1>
+
+    <p>Book: {{ issue.book.title }}</p>
+
+    <p>Issue Date: {{ issue.issue_date }}</p>
+
+    <p>Due Date: {{ issue.due_date }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Confirm Return</button>
+    </form>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

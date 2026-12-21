@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Reservations</title>
+</head>
+<body>
+
+    <h1>📚 Manage Book Reservations</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if reservations %}
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Member</th>
+            <th>Reservation Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for reservation in reservations %}
+        <tr>
+            <td>{{ reservation.book.title }}</td>
+            <td>{{ reservation.book.author }}</td>
+            <td>{{ reservation.user.username }}</td>
+            <td>{{ reservation.reservation_date }}</td>
+            <td>{{ reservation.status }}</td>
+
+            <td>
+
+                {% if reservation.status == 'Pending' %}
+
+                    <form method="POST"
+                          action="{% url 'approve_reservation' reservation.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Approve</button>
+                    </form>
+
+                    <form method="POST"
+                          action="{% url 'cancel_reservation' reservation.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Cancel</button>
+                    </form>
+
+                {% elif reservation.status == 'Approved' %}
+
+                    <form method="POST"
+                          action="{% url 'issue_reserved_book' reservation.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Issue Book</button>
+                    </form>
+
+                {% else %}
+
+                    No actions available
+
+                {% endif %}
+
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No reservations found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

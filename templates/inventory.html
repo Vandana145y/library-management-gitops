@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Inventory Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #243b55;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #eef4ff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #2563eb;
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .reserved {
+            border-left-color: #9333ea;
+        }
+
+        .reserved p {
+            color: #9333ea;
+        }
+
+        .issued {
+            border-left-color: #ea580c;
+        }
+
+        .issued p {
+            color: #ea580c;
+        }
+
+        .available {
+            border-left-color: #16a34a;
+        }
+
+        .available p {
+            color: #16a34a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border-left: 5px solid #ea580c;
+        }
+
+        .warning p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .no-alert {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #243b55;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Library Inventory Management</h1>
+
+    <!-- Inventory Statistics -->
+    <div class="section">
+
+        <h2>📊 Inventory Statistics</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Book Copies</h3>
+                <p>{{ total_books }}</p>
+            </div>
+
+            <div class="stat-card available">
+                <h3>Available Copies</h3>
+                <p>{{ available_books }}</p>
+            </div>
+
+            <div class="stat-card issued">
+                <h3>Issued Copies</h3>
+                <p>{{ issued_copies }}</p>
+            </div>
+
+            <div class="stat-card reserved">
+                <h3>Reserved Copies</h3>
+                <p>{{ reserved_copies }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Category-wise Summary -->
+    <div class="section">
+
+        <h2>📖 Category-wise Book Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Number of Books</th>
+                    <th>Total Copies</th>
+                    <th>Available Copies</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for category, summary in category_summary %}
+
+                <tr>
+                    <td>{{ category }}</td>
+                    <td>{{ summary.book_count }}</td>
+                    <td>{{ summary.total_copies }}</td>
+                    <td>{{ summary.available_copies }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="empty">
+                        No categories available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- Low Stock Alert -->
+    <div class="section warning">
+
+        <h2>⚠️ Low Stock Alert</h2>
+
+        {% for book in low_stock_books %}
+
+            <p>
+                {{ book.title }} -
+                Available Copies: {{ book.available_copies }}
+            </p>
+
+        {% empty %}
+
+            <p class="no-alert">
+                All books have sufficient stock.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Complete Book Inventory -->
+    <div class="section">
+
+        <h2>📚 Complete Book Inventory</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Total Copies</th>
+                    <th>Available Copies</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for book in books %}
+
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.total_copies }}</td>
+                    <td>{{ book.available_copies }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No books found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Back to Dashboard -->
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

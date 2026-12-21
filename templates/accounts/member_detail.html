@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 { color: #263b5e; }
+        p { padding: 10px; border-bottom: 1px solid #eee; }
+        a { color: #1769aa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>👤 Member Details</h1>
+
+    <p><strong>Username:</strong> {{ member.username }}</p>
+    <p><strong>First Name:</strong> {{ member.first_name|default:"Not provided" }}</p>
+    <p><strong>Last Name:</strong> {{ member.last_name|default:"Not provided" }}</p>
+    <p><strong>Email:</strong> {{ member.email|default:"Not provided" }}</p>
+    <p><strong>Registered Date:</strong> {{ member.registered_date|date:"d M Y" }}</p>
+    <p><strong>Active:</strong> {{ member.is_active|yesno:"Yes,No" }}</p>
+
+    <a href="{% url 'member_list' %}">← Back to Members</a>
+
+</div>
+
+</body>
+</html>
